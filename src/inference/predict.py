@@ -1,6 +1,8 @@
 import torch
 import torch.nn.functional as F
 
+from huggingface_hub import hf_hub_download
+
 from model.bert_classifier import BertClassifier
 from tokenizer.bert_tokenizer import load_tokenizer
 
@@ -26,11 +28,16 @@ class FakeNewsPredictor:
         )
 
 
+        model_path = hf_hub_download(
+        repo_id="Cptmaverick-22/fake-news-detection-bert",
+        filename="best_model.pt"
+        )
+
         self.model.load_state_dict(
-            torch.load(
-                f"{MODEL_DIR}/best_model.pt",
-                map_location=self.device
-            )
+        torch.load(
+        model_path,
+        map_location=self.device
+        )
         )
 
 
