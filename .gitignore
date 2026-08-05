@@ -26,3 +26,6 @@ env/
 *.pt
 *.pth
 *.bin
+
+# Dataset files
+dataset/
