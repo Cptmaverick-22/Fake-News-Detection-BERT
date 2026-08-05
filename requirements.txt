@@ -20,3 +20,5 @@ python-dotenv
 scipy
 wordcloud
 kaggle
+huggingface_hub
+gunicorn
